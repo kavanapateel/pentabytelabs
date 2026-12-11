@@ -7,7 +7,7 @@ export const ContactPage = () => {
   }, []);
 
   return (
-    <div className="pt-16 md:pt-20 min-h-screen bg-[var(--background)] text-[var(--foreground)]">
+    <div className="pt-20 md:pt-24 min-h-screen bg-[var(--background)] text-[var(--foreground)]">
       {/* Main Contact Component */}
       <Contact />
     </div>

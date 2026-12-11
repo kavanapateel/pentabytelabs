@@ -25,6 +25,7 @@
     
     --muted: #f4f4f5; /* zinc-100 */
     --muted-foreground: #71717a; /* zinc-500 */
+    --section-alt: #f8fafc; /* subtle section contrast */
   }
 
   @media (prefers-color-scheme: dark) {
@@ -42,6 +43,7 @@
 
       --muted: #27272a;
       --muted-foreground: #a1a1aa;
+      --section-alt: #0d0d11; /* minimal-contrast dark section shift */
     }
   }
 
@@ -59,6 +61,7 @@
 
     --muted: #27272a;
     --muted-foreground: #a1a1aa;
+    --section-alt: #0d0d11;
   }
 
   :root.light {
@@ -75,6 +78,7 @@
 
     --muted: #f1f5f9;
     --muted-foreground: #64748b;
+    --section-alt: #f3f6fa;
   }
 
   /* CSS Reset & Setup */

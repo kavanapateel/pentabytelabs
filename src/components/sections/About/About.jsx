@@ -221,7 +221,7 @@ export const About = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="flex flex-col items-center gap-8 pt-6 border-t border-[var(--border)]"
+          className="flex flex-col items-center gap-8 pt-6 border-t border-[var(--border)]/50"
         >
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-8 md:gap-16 text-center">
             {aboutData.stats.map((stat, index) => (

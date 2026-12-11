@@ -20,7 +20,7 @@ export const FinalCta = () => {
   return (
     <Section id="final-cta" className="relative overflow-hidden py-14 md:py-20 w-full">
       {/* Full-width Animated Gradient Background */}
-      <div className="absolute inset-0 bg-gradient-to-r from-blue-900 via-purple-900 to-zinc-900 dark:from-blue-950 dark:via-purple-950 dark:to-zinc-950 z-0 border-y border-blue-500/20"></div>
+      <div className="absolute inset-0 bg-gradient-to-r from-blue-900 via-purple-900 to-zinc-900 dark:from-blue-950 dark:via-purple-950 dark:to-zinc-950 z-0 border-y border-blue-500/10"></div>
       
       {/* Full-width Decorative Glowing Orbs */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">

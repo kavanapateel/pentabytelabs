@@ -2,8 +2,20 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import clsx from 'clsx';
 import { Container, ThemeToggle } from '../../ui';
-import { navigationData, companyInfo } from '../../../data';
+import { navigationData } from '../../../data';
 import logoImg from '../../../assets/pentabyte-logo.png';
+
+/**
+ * Swappable hover-reveal badge for the brand logo.
+ * To swap in a custom SVG/PNG asset later, replace the inner span with:
+ * <img src={learnBadgeImg} alt="Learn with Pentabyte Labs" className="h-7 w-auto object-contain" />
+ */
+const LearnBadgeAsset = () => (
+  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--card)]/95 border border-blue-500/30 text-[11px] font-semibold tracking-wide text-blue-600 dark:text-blue-400 shadow-md backdrop-blur-sm whitespace-nowrap">
+    <span className="w-1.5 h-1.5 rounded-full bg-blue-500" aria-hidden="true" />
+    <span>Learn with Pentabyte Labs</span>
+  </span>
+);
 
 export const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -136,28 +148,51 @@ export const Navbar = () => {
   const isTeamPage = currentHash === '#team' || currentHash === '#/team';
   const showHeaderContactBtn = isContactPage || isServicesPage || isCareersPage || isTeamPage || isScrolled;
 
+  const learningLink = navigationData.find((item) => item.id === 'learning')?.href;
+
   return (
     <header
       className={clsx(
         'fixed top-0 left-0 right-0 z-[1100] transition-all duration-300',
-        isMobileMenuOpen || isScrolled
-          ? 'py-3 md:py-4 bg-[var(--background)]/95 backdrop-blur-md border-b border-[var(--border)] shadow-sm dark:shadow-xl dark:shadow-blue-500/10'
-          : 'py-4 md:py-5 bg-[var(--background)]/80 backdrop-blur-md border-b border-transparent shadow-none'
+        isMobileMenuOpen
+          ? 'py-3 md:py-4 bg-[var(--background)]/85 backdrop-blur-sm border-b border-[var(--border)] shadow-sm dark:shadow-xl dark:shadow-blue-500/10'
+          : isScrolled
+            ? 'py-3 md:py-4 bg-[var(--background)]/75 backdrop-blur-sm border-b border-[var(--border)]/70 shadow-sm dark:shadow-xl dark:shadow-blue-500/10'
+            : 'py-4 md:py-5 bg-[var(--background)]/55 backdrop-blur-sm border-b border-transparent shadow-none'
       )}
     >
       <Container className="relative flex items-center justify-between">
-        {/* Brand Logo */}
-        <a 
-          href="#" 
-          onClick={(e) => handleNavClick(e, '#', false)}
-          className="flex-shrink-0 flex items-center group focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] py-1"
-        >
-          <img 
-            src={logoImg} 
-            alt="PentaByte Labs Logo" 
-            className="h-10 md:h-11 w-auto object-contain invert dark:invert-0 transition-transform duration-300 group-hover:scale-105" 
-          />
-        </a>
+        {/* Brand Logo with Hover Reveal Badge */}
+        <div className="relative flex-shrink-0 flex items-center group">
+          <a 
+            href="#" 
+            onClick={(e) => handleNavClick(e, '#', false)}
+            className="flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] py-1"
+          >
+            <img 
+              src={logoImg} 
+              alt="PentaByte Labs Logo" 
+              className="h-10 md:h-11 w-auto object-contain invert dark:invert-0 transition-transform duration-300 group-hover:scale-105" 
+            />
+          </a>
+
+          <div
+            className="absolute left-0 top-full pt-1.5 z-20 opacity-0 -translate-y-1 scale-95 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:scale-100 group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:translate-y-0 group-focus-within:scale-100 transition-all duration-300 ease-out"
+          >
+            {learningLink ? (
+              <a
+                href={learningLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-full"
+              >
+                <LearnBadgeAsset />
+              </a>
+            ) : (
+              <LearnBadgeAsset />
+            )}
+          </div>
+        </div>
 
         {/* Desktop Navigation */}
         <nav aria-label="Main Navigation" className="hidden md:flex items-center gap-1 absolute left-1/2 -translate-x-1/2">
@@ -225,10 +260,10 @@ export const Navbar = () => {
             href="#contact" 
             onClick={(e) => handleNavClick(e, '#contact', false)} 
             className={clsx(
-              "relative inline-flex items-center gap-2 px-5 py-2 text-sm font-semibold rounded-full transition-all duration-300 backdrop-blur-md cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500",
+              "relative inline-flex items-center gap-2 px-5 py-2 text-sm font-semibold rounded-full transition-all duration-300 backdrop-blur-sm cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500",
               isContactPage
                 ? "bg-blue-600 text-white border border-blue-500 shadow-md shadow-blue-500/20"
-                : "border border-[var(--border)] text-[var(--foreground)] bg-[var(--background)]/80 hover:bg-[var(--muted)] hover:border-blue-500/40 hover:text-blue-600 dark:hover:text-blue-400 shadow-sm",
+                : "border border-[var(--border)] text-[var(--foreground)] bg-[var(--background)]/70 hover:bg-[var(--muted)] hover:border-blue-500/40 hover:text-blue-600 dark:hover:text-blue-400 shadow-sm",
               showHeaderContactBtn
                 ? "opacity-100 translate-y-0 pointer-events-auto"
                 : "opacity-0 -translate-y-2 pointer-events-none"

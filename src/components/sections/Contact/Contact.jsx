@@ -95,58 +95,85 @@ export const Contact = () => {
               className="mb-8"
             />
 
-            <div className="space-y-6 mt-2">
-              {/* Email */}
-              <motion.div variants={itemVariants} className="flex items-start gap-4 p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] shadow-xs">
-                <div className="w-11 h-11 rounded-xl bg-blue-500/10 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center flex-shrink-0 border border-blue-500/20">
-                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
-                  </svg>
-                </div>
-                <div>
-                  <h4 className="text-base font-bold text-[var(--foreground)] tracking-tight">Email Us</h4>
-                  <a href={`mailto:${contactData.info.email}`} className="text-sm text-[var(--muted-foreground)] hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
-                    {contactData.info.email}
-                  </a>
-                </div>
-              </motion.div>
+            <div className="space-y-4 mt-2">
+              {/* Email & Phone Row */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <motion.div variants={itemVariants} className="flex items-start gap-3.5 p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)]/80 shadow-xs">
+                  <div className="w-10 h-10 rounded-xl bg-blue-500/10 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center flex-shrink-0 border border-blue-500/20">
+                    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                    </svg>
+                  </div>
+                  <div className="min-w-0">
+                    <h4 className="text-sm font-bold text-[var(--foreground)] tracking-tight">Email Us</h4>
+                    <a href={`mailto:${contactData.info.email}`} className="text-xs sm:text-sm text-[var(--muted-foreground)] hover:text-blue-600 dark:hover:text-blue-400 transition-colors break-all">
+                      {contactData.info.email}
+                    </a>
+                  </div>
+                </motion.div>
 
-              {/* Phone */}
-              <motion.div variants={itemVariants} className="flex items-start gap-4 p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] shadow-xs">
-                <div className="w-11 h-11 rounded-xl bg-blue-500/10 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center flex-shrink-0 border border-blue-500/20">
-                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-2.896-1.596-5.54-4.24-7.136-7.136l1.292-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
-                  </svg>
-                </div>
-                <div>
-                  <h4 className="text-base font-bold text-[var(--foreground)] tracking-tight">Call Us</h4>
-                  <p className="text-sm text-[var(--muted-foreground)]">{contactData.info.phone}</p>
-                </div>
-              </motion.div>
+                <motion.div variants={itemVariants} className="flex items-start gap-3.5 p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)]/80 shadow-xs">
+                  <div className="w-10 h-10 rounded-xl bg-blue-500/10 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center flex-shrink-0 border border-blue-500/20">
+                    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-2.896-1.596-5.54-4.24-7.136-7.136l1.292-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 className="text-sm font-bold text-[var(--foreground)] tracking-tight">Call Us</h4>
+                    <a href={`tel:${contactData.info.phone.replace(/[^0-9+]/g, '')}`} className="text-xs sm:text-sm text-[var(--muted-foreground)] hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                      {contactData.info.phone}
+                    </a>
+                  </div>
+                </motion.div>
+              </div>
 
-              {/* Address */}
-              <motion.div variants={itemVariants} className="flex items-start gap-4 p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] shadow-xs">
-                <div className="w-11 h-11 rounded-xl bg-blue-500/10 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center flex-shrink-0 border border-blue-500/20">
-                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
-                  </svg>
+              {/* Address + Interactive Google Map */}
+              <motion.div variants={itemVariants} className="rounded-2xl bg-[var(--card)] border border-[var(--border)]/80 shadow-xs overflow-hidden">
+                <div className="flex items-start gap-4 p-4">
+                  <div className="w-10 h-10 rounded-xl bg-blue-500/10 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center flex-shrink-0 border border-blue-500/20">
+                    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 className="text-sm sm:text-base font-bold text-[var(--foreground)] tracking-tight mb-0.5">Office Address (Bengaluru)</h4>
+                    {contactData.info.addressLines ? (
+                      <address className="not-italic text-sm text-[var(--muted-foreground)] leading-relaxed space-y-0.5">
+                        {contactData.info.addressLines.map((line, idx) => (
+                          <span key={idx} className="block">{line}</span>
+                        ))}
+                      </address>
+                    ) : (
+                      <address className="not-italic text-sm text-[var(--muted-foreground)] leading-relaxed">
+                        {contactData.info.address}
+                      </address>
+                    )}
+                  </div>
                 </div>
-                <div>
-                  <h4 className="text-base font-bold text-[var(--foreground)] tracking-tight">Headquarters</h4>
-                  <p className="text-sm text-[var(--muted-foreground)]">{contactData.info.address}</p>
+
+                {/* Responsive Interactive Map */}
+                <div className="border-t border-[var(--border)]/60 bg-[var(--muted)]">
+                  <iframe
+                    title="PentaByte Labs Bengaluru Office Location"
+                    src={contactData.info.mapEmbedUrl}
+                    className="w-full h-52 sm:h-56 border-0 block"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    allowFullScreen
+                  />
                 </div>
               </motion.div>
 
               {/* Hours */}
-              <motion.div variants={itemVariants} className="flex items-start gap-4 p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] shadow-xs">
-                <div className="w-11 h-11 rounded-xl bg-blue-500/10 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center flex-shrink-0 border border-blue-500/20">
+              <motion.div variants={itemVariants} className="flex items-start gap-4 p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)]/80 shadow-xs">
+                <div className="w-10 h-10 rounded-xl bg-blue-500/10 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center flex-shrink-0 border border-blue-500/20">
                   <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
                 </div>
                 <div>
-                  <h4 className="text-base font-bold text-[var(--foreground)] tracking-tight">Working Hours</h4>
+                  <h4 className="text-sm sm:text-base font-bold text-[var(--foreground)] tracking-tight">Working Hours</h4>
                   <p className="text-sm text-[var(--muted-foreground)]">{contactData.info.hours}</p>
                 </div>
               </motion.div>
@@ -253,18 +280,29 @@ export const Contact = () => {
                           <label htmlFor="service" className="block text-xs font-bold text-[var(--foreground)] uppercase tracking-wider">
                             Service of Interest
                           </label>
-                          <select
-                            id="service"
-                            name="service"
-                            value={formData.service}
-                            onChange={handleChange}
-                            className="w-full px-4 py-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all appearance-none cursor-pointer"
-                          >
-                            <option value="">Select a service...</option>
-                            {contactData.form.services.map((service, index) => (
-                              <option key={index} value={service}>{service}</option>
-                            ))}
-                          </select>
+                          <div className="relative">
+                            <select
+                              id="service"
+                              name="service"
+                              value={formData.service}
+                              onChange={handleChange}
+                              className="w-full px-4 py-3 pr-10 rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all appearance-none cursor-pointer"
+                            >
+                              <option value="">Select a service...</option>
+                              {contactData.form.services.map((service, index) => (
+                                <option key={index} value={service}>{service}</option>
+                              ))}
+                            </select>
+                            <svg
+                              className="w-4 h-4 text-[var(--muted-foreground)] pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2"
+                              fill="none"
+                              viewBox="0 0 24 24"
+                              stroke="currentColor"
+                              strokeWidth={2}
+                            >
+                              <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                            </svg>
+                          </div>
                         </div>
                       </div>
 

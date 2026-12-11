@@ -9,7 +9,7 @@ export const Section = ({
 }) => {
   const backgrounds = {
     default: 'bg-[var(--background)]',
-    muted: 'bg-[var(--muted)]',
+    muted: 'bg-[linear-gradient(180deg,var(--background)_0%,var(--section-alt)_10%,var(--section-alt)_90%,var(--background)_100%)]',
     dark: 'bg-[var(--foreground)] text-[var(--background)]',
   };
 

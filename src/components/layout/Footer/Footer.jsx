@@ -3,7 +3,7 @@ import { footerData } from '../../../data';
 
 export const Footer = () => {
   return (
-    <footer className="bg-zinc-50 dark:bg-zinc-950 border-t border-[var(--border)] pt-6 pb-3 md:pt-8 md:pb-4">
+    <footer className="bg-zinc-50/70 dark:bg-zinc-950 border-t border-[var(--border)]/40 pt-6 pb-3 md:pt-8 md:pb-4">
       <Container>
         {/* Main Grid Columns */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 mb-5">
@@ -82,7 +82,7 @@ export const Footer = () => {
         </div>
 
         {/* Footer Bottom / Copyright & Right-Corner Contact Bar */}
-        <div className="pt-3 md:pt-4 border-t border-[var(--border)] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs md:text-sm text-[var(--muted-foreground)]">
+        <div className="pt-3 md:pt-4 border-t border-[var(--border)]/40 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs md:text-sm text-[var(--muted-foreground)]">
           <p className="text-center sm:text-left">
             {footerData.copyright}
           </p>
